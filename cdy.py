@@ -48,7 +48,7 @@ def build_playurl_request(pid, rate_type=3):
     salt = "%06d25" % random.randint(0, 999999)
     md5_ = md5_hex(timestamp + pid + APP_VERSION_SHORT)
     sign = md5_hex(md5_ + SIGN_SECRET + salt[:4])
-    params = ("?sign=%s&rateType=%d&contId=%s×tamp=%s&salt=%s"
+    params = ("?sign=%s&rateType=%d&contId=%s&timestamp=%s&salt=%s"
               "&flvEnable=true&super4k=true&4kvivid=true&2Kvivid=true&vivid=2"
               % (sign, rate_type, pid, timestamp, salt))
     # 注意：不能带 appCode 头，咪咕已拉黑旧版 AppVersion + appCode 组合（BLACK_APP_OR_TERMINAL）
